@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zate Bots</title><style>
+:root{color-scheme:light dark;font:16px system-ui}body{margin:3rem auto;padding:0 1.2rem;max-width:54rem}
+h1{font-size:2.5rem;letter-spacing:-.05em;margin:0}header{margin-bottom:2rem}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1rem}
+article{border:1px solid #8885;border-radius:1rem;padding:1rem;text-align:center}h2{margin:.2rem;font-size:1.1rem}
+article p{margin:.6rem 0 0}i{display:inline-block;width:.8rem;height:.8rem;border-radius:99px;margin-right:.3rem;vertical-align:middle}
+</style></head><body><header><h1>Zate Bots</h1><p>Nine characters. One visual system.</p><label>Motion <select id="motion"><option value="">Still portraits</option><option value="idle">Idle</option><option value="hello">Hello</option><option value="thinking">Thinking</option><option value="research">Research</option><option value="reading">Reading</option><option value="writing">Writing</option><option value="talking">Talking</option><option value="done">Done</option></select></label><p id="motion-note" hidden>Motion is off because your system prefers reduced motion.</p></header><main><article><img src="static-svg/wisp.svg" width="112" height="112" alt=""><h2>Wisp</h2><span>Assistant</span><p><i style="background:#8d21d9"></i><code>#8d21d9</code></p></article><article><img src="static-svg/tab.svg" width="112" height="112" alt=""><h2>Tab</h2><span>Files</span><p><i style="background:#0538ed"></i><code>#0538ed</code></p></article><article><img src="static-svg/fern.svg" width="112" height="112" alt=""><h2>Fern</h2><span>Support</span><p><i style="background:#00c776"></i><code>#00c776</code></p></article><article><img src="static-svg/spark.svg" width="112" height="112" alt=""><h2>Spark</h2><span>Planning</span><p><i style="background:#ffb900"></i><code>#ffb900</code></p></article><article><img src="static-svg/beat.svg" width="112" height="112" alt=""><h2>Beat</h2><span>Voice</span><p><i style="background:#d10077"></i><code>#d10077</code></p></article><article><img src="static-svg/ember.svg" width="112" height="112" alt=""><h2>Ember</h2><span>Ideas</span><p><i style="background:#ff6506"></i><code>#ff6506</code></p></article><article><img src="static-svg/drift.svg" width="112" height="112" alt=""><h2>Drift</h2><span>Research</span><p><i style="background:#00bed6"></i><code>#00bed6</code></p></article><article><img src="static-svg/flint.svg" width="112" height="112" alt=""><h2>Flint</h2><span>Code review</span><p><i style="background:#521873"></i><code>#521873</code></p></article><article><img src="static-svg/thread.svg" width="112" height="112" alt=""><h2>Thread</h2><span>Workflows</span><p><i style="background:#ff284e"></i><code>#ff284e</code></p></article></main><script>
+const control = document.querySelector('#motion');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const pictures = [...document.querySelectorAll('article img')];
+for (const img of pictures) img.dataset.still = img.getAttribute('src');
+function update() {
+  control.disabled = reduce.matches;
+  document.querySelector('#motion-note').hidden = !reduce.matches;
+  for (const img of pictures) {
+    const still = img.dataset.still;
+    const bot = still.split('/').pop().replace('.svg', '');
+    img.src = !reduce.matches && control.value ? 'motion/' + bot + '-' + control.value + '.webp' : still;
+  }
+}
+control.addEventListener('change', update);
+reduce.addEventListener('change', update);
+update();
+</script></body></html>
