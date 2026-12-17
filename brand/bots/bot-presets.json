@@ -1,0 +1,590 @@
+{
+  "brand": "Zate",
+  "presets": [
+    {
+      "id": "wisp",
+      "name": "Wisp",
+      "role": "Assistant",
+      "verb": "Beats both wings",
+      "base": "#8d21d9",
+      "shade": "#4e088e",
+      "key": "#dc76fa",
+      "h": 0.65,
+      "scale": 1.095,
+      "face": [
+        0,
+        -10,
+        -19,
+        13.7,
+        8.1,
+        17
+      ],
+      "start": [
+        0.09,
+        -0.15
+      ],
+      "path": "M-100 22C-100 -8 -85 -46 -63 -46C-51 -46 -49 -39 -45 -37C-38 -34 -42 -80 -2 -83C40 -86 38 -33 46 -35C51 -36 55 -43 66 -43C88 -43 100 -12 100 23C100 56 86 82 65 82C49 82 46 66 33 66C20 66 20 84 -1 84C-22 84 -22 66 -35 66C-48 66 -51 83 -66 83C-90 83 -100 56 -100 22Z",
+      "softPath": "M-100 22C-100 -8 -85 -46 -63 -46C-51 -46 -49 -38 -44 -38C-36 -38 -38 -82 -2 -83C36 -84 37 -36 46 -36C51 -36 55 -43 66 -43C88 -43 100 -12 100 23C100 56 86 82 65 82C49 82 46 66 33 66C20 66 20 84 -1 84C-22 84 -22 66 -35 66C-48 66 -51 83 -66 83C-90 83 -100 56 -100 22Z",
+      "finishes": {
+        "2D": {
+          "base": "#8d21d9",
+          "shade": "#4e088e",
+          "key": "#dc76fa"
+        },
+        "2.5D": {
+          "base": "#8d21d9",
+          "shade": "#4e088e",
+          "key": "#dc76fa"
+        },
+        "Plush": {
+          "base": "#8d21d9",
+          "shade": "#4e088e",
+          "key": "#dc76fa"
+        },
+        "Glow": {
+          "base": "#8d21d9",
+          "shade": "#4e088e",
+          "key": "#dc76fa"
+        },
+        "Pixel": {
+          "base": "#8d21d9",
+          "shade": "#4e088e",
+          "key": "#dc76fa"
+        }
+      },
+      "svg": "static-svg/wisp.svg",
+      "motion": {
+        "Idle": "motion/wisp-idle.webp",
+        "Hello": "motion/wisp-hello.webp",
+        "Thinking": "motion/wisp-thinking.webp",
+        "Research": "motion/wisp-research.webp",
+        "Reading": "motion/wisp-reading.webp",
+        "Writing": "motion/wisp-writing.webp",
+        "Talking": "motion/wisp-talking.webp",
+        "Done": "motion/wisp-done.webp"
+      }
+    },
+    {
+      "id": "tab",
+      "name": "Tab",
+      "role": "Files",
+      "verb": "Peeks over a tab",
+      "base": "#0538ed",
+      "shade": "#07128a",
+      "key": "#738cff",
+      "h": 0.655,
+      "scale": 1.01,
+      "face": [
+        0,
+        -2,
+        15,
+        16,
+        8.5,
+        19
+      ],
+      "start": [
+        -0.17,
+        0.02
+      ],
+      "path": "M-100 -46C-100 -74 -85 -89 -59 -89C-49 -89 -42 -89 -34 -89C-10 -89 -12 -63 15 -63C32 -63 47 -63 58 -63C86 -63 100 -48 100 -19C100 4 100 26 100 46C100 75 86 89 57 89C16 89 -18 89 -57 89C-86 89 -100 75 -100 46C-100 10 -100 -11 -100 -46Z",
+      "finishes": {
+        "2D": {
+          "base": "#0538ed",
+          "shade": "#07128a",
+          "key": "#738cff"
+        },
+        "2.5D": {
+          "base": "#0538ed",
+          "shade": "#07128a",
+          "key": "#738cff"
+        },
+        "Plush": {
+          "base": "#0538ed",
+          "shade": "#07128a",
+          "key": "#738cff"
+        },
+        "Glow": {
+          "base": "#0538ed",
+          "shade": "#07128a",
+          "key": "#738cff"
+        },
+        "Pixel": {
+          "base": "#0538ed",
+          "shade": "#07128a",
+          "key": "#738cff"
+        }
+      },
+      "svg": "static-svg/tab.svg",
+      "motion": {
+        "Idle": "motion/tab-idle.webp",
+        "Hello": "motion/tab-hello.webp",
+        "Thinking": "motion/tab-thinking.webp",
+        "Research": "motion/tab-research.webp",
+        "Reading": "motion/tab-reading.webp",
+        "Writing": "motion/tab-writing.webp",
+        "Talking": "motion/tab-talking.webp",
+        "Done": "motion/tab-done.webp"
+      }
+    },
+    {
+      "id": "fern",
+      "name": "Fern",
+      "role": "Support",
+      "verb": "Smiles and sways",
+      "base": "#00c776",
+      "shade": "#00755d",
+      "key": "#74f491",
+      "h": 0.71,
+      "scale": 0.985,
+      "face": [
+        0,
+        -7,
+        0,
+        22,
+        5.8,
+        13.5
+      ],
+      "start": [
+        -0.11,
+        -0.05
+      ],
+      "path": "M-4 -78C-1 -75 1 -75 4 -78C30 -115 72 -102 92 -66C108 -38 99 -16 81 -3C79 -1 79 1 81 3C107 25 106 61 77 86C49 109 24 103 4 80C1 77 -1 77 -4 80C-26 106 -58 106 -83 78C-108 51 -102 21 -81 4C-78 1 -78 -1 -81 -4C-107 -26 -105 -58 -77 -84C-55 -105 -23 -105 -4 -78Z",
+      "softPath": "M-4 -78C-1 -74 1 -74 4 -78C30 -115 72 -102 92 -66C108 -38 99 -16 81 -3C78 -1 78 1 81 3C107 25 106 61 77 86C49 109 24 103 4 80C1 76 -1 76 -4 80C-26 106 -58 106 -83 78C-108 51 -102 21 -81 4C-77 1 -77 -1 -81 -4C-107 -26 -105 -58 -77 -84C-55 -105 -23 -105 -4 -78Z",
+      "finishes": {
+        "2D": {
+          "base": "#00c776",
+          "shade": "#00755d",
+          "key": "#74f491"
+        },
+        "2.5D": {
+          "base": "#00c776",
+          "shade": "#00755d",
+          "key": "#74f491"
+        },
+        "Plush": {
+          "base": "#00c776",
+          "shade": "#00755d",
+          "key": "#74f491"
+        },
+        "Glow": {
+          "base": "#00c776",
+          "shade": "#00755d",
+          "key": "#74f491"
+        },
+        "Pixel": {
+          "base": "#00c776",
+          "shade": "#00755d",
+          "key": "#74f491"
+        }
+      },
+      "svg": "static-svg/fern.svg",
+      "motion": {
+        "Idle": "motion/fern-idle.webp",
+        "Hello": "motion/fern-hello.webp",
+        "Thinking": "motion/fern-thinking.webp",
+        "Research": "motion/fern-research.webp",
+        "Reading": "motion/fern-reading.webp",
+        "Writing": "motion/fern-writing.webp",
+        "Talking": "motion/fern-talking.webp",
+        "Done": "motion/fern-done.webp"
+      }
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
+      "role": "Planning",
+      "verb": "Bounces twice",
+      "base": "#ffb900",
+      "shade": "#e97a00",
+      "key": "#ffe982",
+      "h": 0.73,
+      "scale": 1.06,
+      "face": [
+        0,
+        -1,
+        0,
+        14,
+        8.4,
+        20
+      ],
+      "start": [
+        0.14,
+        -0.01
+      ],
+      "path": "M0 -91C27 -91 40 -67 66 -23C87 13 101 33 101 52C101 78 85 91 55 91C21 92 -21 92 -55 91C-85 91 -101 78 -101 52C-101 33 -87 13 -66 -23C-40 -67 -27 -91 0 -91Z",
+      "finishes": {
+        "2D": {
+          "base": "#f4a000",
+          "shade": "#805116",
+          "key": "#face84"
+        },
+        "2.5D": {
+          "base": "#ffb900",
+          "shade": "#e97a00",
+          "key": "#ffe982"
+        },
+        "Plush": {
+          "base": "#ffb900",
+          "shade": "#e97a00",
+          "key": "#ffe982"
+        },
+        "Glow": {
+          "base": "#ffb900",
+          "shade": "#e97a00",
+          "key": "#ffe982"
+        },
+        "Pixel": {
+          "base": "#ffb900",
+          "shade": "#e97a00",
+          "key": "#ffe982"
+        }
+      },
+      "svg": "static-svg/spark.svg",
+      "motion": {
+        "Idle": "motion/spark-idle.webp",
+        "Hello": "motion/spark-hello.webp",
+        "Thinking": "motion/spark-thinking.webp",
+        "Research": "motion/spark-research.webp",
+        "Reading": "motion/spark-reading.webp",
+        "Writing": "motion/spark-writing.webp",
+        "Talking": "motion/spark-talking.webp",
+        "Done": "motion/spark-done.webp"
+      }
+    },
+    {
+      "id": "beat",
+      "name": "Beat",
+      "role": "Voice",
+      "verb": "Glances around",
+      "base": "#d10077",
+      "shade": "#85003f",
+      "key": "#ff80af",
+      "h": 1,
+      "scale": 1,
+      "face": [
+        0,
+        -9,
+        -1,
+        15.5,
+        8.3,
+        20.2
+      ],
+      "start": [
+        0.02,
+        -0.04
+      ],
+      "path": "M0 -100C55.228 -100 100 -55.228 100 0C100 55.228 55.228 100 0 100C-55.228 100 -100 55.228 -100 0C-100 -55.228 -55.228 -100 0 -100Z",
+      "finishes": {
+        "2D": {
+          "base": "#d10077",
+          "shade": "#85003f",
+          "key": "#ff80af"
+        },
+        "2.5D": {
+          "base": "#d10077",
+          "shade": "#85003f",
+          "key": "#ff80af"
+        },
+        "Plush": {
+          "base": "#d10077",
+          "shade": "#85003f",
+          "key": "#ff80af"
+        },
+        "Glow": {
+          "base": "#d10077",
+          "shade": "#85003f",
+          "key": "#ff80af"
+        },
+        "Pixel": {
+          "base": "#d10077",
+          "shade": "#85003f",
+          "key": "#ff80af"
+        }
+      },
+      "svg": "static-svg/beat.svg",
+      "motion": {
+        "Idle": "motion/beat-idle.webp",
+        "Hello": "motion/beat-hello.webp",
+        "Thinking": "motion/beat-thinking.webp",
+        "Research": "motion/beat-research.webp",
+        "Reading": "motion/beat-reading.webp",
+        "Writing": "motion/beat-writing.webp",
+        "Talking": "motion/beat-talking.webp",
+        "Done": "motion/beat-done.webp"
+      }
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "role": "Ideas",
+      "verb": "Twists and springs back",
+      "base": "#ff6506",
+      "shade": "#e22c01",
+      "key": "#ffca59",
+      "h": 0.75,
+      "scale": 1.105,
+      "face": [
+        0,
+        -6,
+        14,
+        13.6,
+        7.9,
+        18.4
+      ],
+      "start": [
+        -0.03,
+        -0.13
+      ],
+      "path": "M0 -100C33 -100 22 -55 41 -55C54 -55 77 -71 90 -46C104 -20 68 -14 68 1C68 17 104 26 90 52C76 77 50 55 39 62C26 69 27 101 -2 101C-30 101 -25 64 -40 60C-56 56 -79 77 -92 52C-104 27 -67 13 -67 1C-67 -13 -104 -22 -89 -48C-76 -71 -52 -54 -39 -56C-23 -58 -30 -100 0 -100Z",
+      "finishes": {
+        "2D": {
+          "base": "#ff6506",
+          "shade": "#e22c01",
+          "key": "#ffca59"
+        },
+        "2.5D": {
+          "base": "#ff6506",
+          "shade": "#e22c01",
+          "key": "#ffca59"
+        },
+        "Plush": {
+          "base": "#ff6506",
+          "shade": "#e22c01",
+          "key": "#ffca59"
+        },
+        "Glow": {
+          "base": "#ff6506",
+          "shade": "#e22c01",
+          "key": "#ffca59"
+        },
+        "Pixel": {
+          "base": "#ff6506",
+          "shade": "#e22c01",
+          "key": "#ffca59"
+        }
+      },
+      "svg": "static-svg/ember.svg",
+      "motion": {
+        "Idle": "motion/ember-idle.webp",
+        "Hello": "motion/ember-hello.webp",
+        "Thinking": "motion/ember-thinking.webp",
+        "Research": "motion/ember-research.webp",
+        "Reading": "motion/ember-reading.webp",
+        "Writing": "motion/ember-writing.webp",
+        "Talking": "motion/ember-talking.webp",
+        "Done": "motion/ember-done.webp"
+      }
+    },
+    {
+      "id": "drift",
+      "name": "Drift",
+      "role": "Research",
+      "verb": "Dips and looks up",
+      "base": "#00bed6",
+      "shade": "#0058a0",
+      "key": "#5bf4e7",
+      "h": 0.88,
+      "scale": 1.09,
+      "face": [
+        3,
+        -8,
+        4,
+        14,
+        8.25,
+        18.8
+      ],
+      "start": [
+        0.24,
+        -0.1
+      ],
+      "path": "M51 -100C79 -106 48 -74 69 -27C78 -7 84 8 84 28C84 71 46 100 0 100C-52 100 -84 67 -84 25C-84 -21 1 -92 51 -100Z",
+      "finishes": {
+        "2D": {
+          "base": "#00bed6",
+          "shade": "#0058a0",
+          "key": "#5bf4e7"
+        },
+        "2.5D": {
+          "base": "#00bed6",
+          "shade": "#0058a0",
+          "key": "#5bf4e7"
+        },
+        "Plush": {
+          "base": "#00bed6",
+          "shade": "#0058a0",
+          "key": "#5bf4e7"
+        },
+        "Glow": {
+          "base": "#00bed6",
+          "shade": "#0058a0",
+          "key": "#5bf4e7"
+        },
+        "Pixel": {
+          "base": "#00bed6",
+          "shade": "#0058a0",
+          "key": "#5bf4e7"
+        }
+      },
+      "svg": "static-svg/drift.svg",
+      "motion": {
+        "Idle": "motion/drift-idle.webp",
+        "Hello": "motion/drift-hello.webp",
+        "Thinking": "motion/drift-thinking.webp",
+        "Research": "motion/drift-research.webp",
+        "Reading": "motion/drift-reading.webp",
+        "Writing": "motion/drift-writing.webp",
+        "Talking": "motion/drift-talking.webp",
+        "Done": "motion/drift-done.webp"
+      }
+    },
+    {
+      "id": "flint",
+      "name": "Flint",
+      "role": "Code review",
+      "verb": "Scans left to right",
+      "base": "#521873",
+      "shade": "#220a3b",
+      "key": "#9953b9",
+      "h": 0.75,
+      "scale": 1.08,
+      "face": [
+        0,
+        -9,
+        0,
+        19.7,
+        8.25,
+        15.75
+      ],
+      "start": [
+        0.02,
+        0.02
+      ],
+      "path": "M0 -100C14 -100 21 -93 33 -82C49 -67 68 -48 83 -32C94 -20 100 -14 100 0C100 14 94 20 83 32C68 48 49 67 33 82C21 93 14 100 0 100C-14 100 -21 93 -33 82C-49 67 -68 48 -83 32C-94 20 -100 14 -100 0C-100 -14 -94 -20 -83 -32C-68 -48 -49 -67 -33 -82C-21 -93 -14 -100 0 -100Z",
+      "finishes": {
+        "2D": {
+          "base": "#521873",
+          "shade": "#220a3b",
+          "key": "#9953b9"
+        },
+        "2.5D": {
+          "base": "#521873",
+          "shade": "#220a3b",
+          "key": "#9953b9"
+        },
+        "Plush": {
+          "base": "#521873",
+          "shade": "#220a3b",
+          "key": "#9953b9"
+        },
+        "Glow": {
+          "base": "#521873",
+          "shade": "#220a3b",
+          "key": "#9953b9"
+        },
+        "Pixel": {
+          "base": "#521873",
+          "shade": "#220a3b",
+          "key": "#9953b9"
+        }
+      },
+      "svg": "static-svg/flint.svg",
+      "motion": {
+        "Idle": "motion/flint-idle.webp",
+        "Hello": "motion/flint-hello.webp",
+        "Thinking": "motion/flint-thinking.webp",
+        "Research": "motion/flint-research.webp",
+        "Reading": "motion/flint-reading.webp",
+        "Writing": "motion/flint-writing.webp",
+        "Talking": "motion/flint-talking.webp",
+        "Done": "motion/flint-done.webp"
+      }
+    },
+    {
+      "id": "thread",
+      "name": "Thread",
+      "role": "Workflows",
+      "verb": "Rocks side to side",
+      "base": "#ff284e",
+      "shade": "#ba002e",
+      "key": "#ff9274",
+      "h": 0.63,
+      "scale": 1.135,
+      "face": [
+        0,
+        -4,
+        0,
+        12.3,
+        7.55,
+        17.7
+      ],
+      "start": [
+        -0.07,
+        -0.1
+      ],
+      "path": "M0 -46C19 -46 34 -74 55 -74C88 -74 100 -40 100 0C100 40 86 74 55 74C32 74 20 49 0 49C-20 49 -33 74 -55 74C-86 74 -100 40 -100 0C-100 -40 -88 -74 -55 -74C-34 -74 -19 -46 0 -46Z",
+      "finishes": {
+        "2D": {
+          "base": "#ff284e",
+          "shade": "#ba002e",
+          "key": "#ff9274"
+        },
+        "2.5D": {
+          "base": "#ff284e",
+          "shade": "#ba002e",
+          "key": "#ff9274"
+        },
+        "Plush": {
+          "base": "#ff284e",
+          "shade": "#ba002e",
+          "key": "#ff9274"
+        },
+        "Glow": {
+          "base": "#ff284e",
+          "shade": "#ba002e",
+          "key": "#ff9274"
+        },
+        "Pixel": {
+          "base": "#ff284e",
+          "shade": "#ba002e",
+          "key": "#ff9274"
+        }
+      },
+      "svg": "static-svg/thread.svg",
+      "motion": {
+        "Idle": "motion/thread-idle.webp",
+        "Hello": "motion/thread-hello.webp",
+        "Thinking": "motion/thread-thinking.webp",
+        "Research": "motion/thread-research.webp",
+        "Reading": "motion/thread-reading.webp",
+        "Writing": "motion/thread-writing.webp",
+        "Talking": "motion/thread-talking.webp",
+        "Done": "motion/thread-done.webp"
+      }
+    }
+  ],
+  "styles": [
+    "2D",
+    "2.5D",
+    "Plush",
+    "Glow",
+    "Pixel"
+  ],
+  "actions": [
+    "Idle",
+    "Hello",
+    "Thinking",
+    "Research",
+    "Reading",
+    "Writing",
+    "Talking",
+    "Done"
+  ],
+  "actionCycleSeconds": 3,
+  "motionExport": {
+    "finish": "2.5D",
+    "size": 144,
+    "fps": 12,
+    "idleSeconds": 6,
+    "actionSeconds": 3
+  }
+}

@@ -1,0 +1,29 @@
+:root {
+  --zate-wisp-base: #8d21d9;
+  --zate-wisp-shade: #4e088e;
+  --zate-wisp-key: #dc76fa;
+  --zate-tab-base: #0538ed;
+  --zate-tab-shade: #07128a;
+  --zate-tab-key: #738cff;
+  --zate-fern-base: #00c776;
+  --zate-fern-shade: #00755d;
+  --zate-fern-key: #74f491;
+  --zate-spark-base: #ffb900;
+  --zate-spark-shade: #e97a00;
+  --zate-spark-key: #ffe982;
+  --zate-beat-base: #d10077;
+  --zate-beat-shade: #85003f;
+  --zate-beat-key: #ff80af;
+  --zate-ember-base: #ff6506;
+  --zate-ember-shade: #e22c01;
+  --zate-ember-key: #ffca59;
+  --zate-drift-base: #00bed6;
+  --zate-drift-shade: #0058a0;
+  --zate-drift-key: #5bf4e7;
+  --zate-flint-base: #521873;
+  --zate-flint-shade: #220a3b;
+  --zate-flint-key: #9953b9;
+  --zate-thread-base: #ff284e;
+  --zate-thread-shade: #ba002e;
+  --zate-thread-key: #ff9274;
+}
