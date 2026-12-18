@@ -2,7 +2,7 @@
 
 The final design for Gerb's app sidebar: an icon rail that switches sections, and a panel that lists what's inside the open section.
 
-Open `sidebar.html` in a browser. It has no build step and no dependencies. Click the rail icons and list items, hide the panel from the main area, and switch themes with the sun/moon button or **Shift+X**.
+Open `sidebar.html` in a browser. It has no build step or package dependencies. Instrument Sans is loaded from Google Fonts, with a system fallback. Click the rail icons and list items, hide the panel from the main area, and choose **Dark**, **Light**, or **Liquid Glass** in the picker, or cycle themes with the sun/moon button or **Shift+X**.
 
 | Dark | Light |
 | --- | --- |
@@ -38,3 +38,7 @@ Every color is a CSS custom property on `:root`, so a theme is just a different 
 - **Icons:** [Hugeicons](https://hugeicons.com) free set (MIT), 1.5px stroke on a 24px grid. The SVG paths are inlined in the page.
 - **Logo:** Wisp, black and white only.
 - **Hover:** each icon has its own small spring motion. All motion turns off when the system's reduced-motion setting is on.
+
+## Liquid Glass
+
+This third theme is inspired by the [Zoes demo](https://x.com/mingo_labs/status/2133759981572980997): smoked charcoal along the rail and project panel, with muted blue and green light bleeding through from behind. The work area stays opaque so text stays readable. Dark and Light keep their original palette, with Dark still the default. The glass theme uses solid surfaces if backdrop blur is unsupported or if the browser reports a preference for reduced transparency or higher contrast.
