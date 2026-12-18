@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,6 +57,53 @@
   .skeleton { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
   .skeleton div { height: 10px; border-radius: 5px; background: var(--skeleton); }
 
+
+  /* Subtle wallpaper tint behind frosted navigation; keep the work area opaque. */
+  [data-theme="glass"] {
+    --wash-a: #426582; --wash-b: #496359; --desktop: #171e27;
+    --glass-rail: rgba(26,30,36,.77); --glass-panel: rgba(26,31,38,.79);
+    --glass-base: #20262e; --glass-rim: rgba(225,236,250,.18);
+    --rail: #20252c; --panel: #1b222a; --frame: #414952; --main: #14191f;
+    color-scheme: dark;
+    --divider: #343d47; --label: #a5afbc; --icon: #bac4d0; --skeleton: #222b35;
+    --rail-active: #3a4755; --row-active: #34404d; --hover: #303a46;
+  }
+  [data-theme="glass"] .app {
+    background: radial-gradient(ellipse at 8% 12%, var(--wash-a), transparent 42%),
+                radial-gradient(ellipse at 14% 86%, var(--wash-b), transparent 45%), var(--desktop);
+  }
+  [data-theme="glass"] .window {
+    background: var(--glass-base);
+    box-shadow: 0 14px 38px rgba(5,9,14,.26);
+  }
+  [data-theme="glass"] main { background: var(--main); }
+  .theme-picker {
+    margin-inline-start: auto; border: 1px solid var(--line); border-radius: 7px;
+    padding: 5px 8px; font: inherit; font-size: 12px; color: var(--item);
+    background: var(--main);
+  }
+  .theme-picker:focus-visible { outline: 2px solid #6E86F2; outline-offset: 2px; }
+  @supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
+    [data-theme="glass"] .window { background: transparent; }
+    [data-theme="glass"] .rail,
+    [data-theme="glass"] .panel {
+      -webkit-backdrop-filter: blur(20px) saturate(125%);
+      backdrop-filter: blur(20px) saturate(125%);
+      box-shadow: inset 0 1px 0 var(--glass-rim);
+    }
+    [data-theme="glass"] .rail { background: var(--glass-rail); }
+    [data-theme="glass"] .panel { background: var(--glass-panel); }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    [data-theme="glass"] .window { background: var(--glass-base); }
+    [data-theme="glass"] .rail,
+    [data-theme="glass"] .panel {
+      -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+    }
+    [data-theme="glass"] .rail { background: var(--rail); }
+    [data-theme="glass"] .panel { background: var(--panel); }
+  }
+
   /* Hover: a background change plus a small, icon-specific spring. */
   .icon-btn, .row, .panel-head button, .crumbs button { transition: background-color 120ms, color 120ms; }
   .icon-btn:hover, .row:hover, .panel-head button:hover, .crumbs button:hover { background: var(--hover); color: var(--icon-active); }
@@ -86,7 +133,7 @@
       <button class="icon-btn new-chat" id="new-chat" aria-label="New chat" title="New chat (⌘N)"></button>
       <div id="rail-items" style="display: contents"></div>
       <div class="rail-bottom">
-        <button class="icon-btn" id="theme" title="Toggle theme (Shift+X)"></button>
+        <button class="icon-btn" id="theme" title="Cycle sidebar theme (Shift+X)"></button>
         <button class="icon-btn" id="settings" aria-label="Settings" title="Settings"></button>
         <button class="avatar" aria-label="Account: Freddy" title="Freddy">FR</button>
       </div>
@@ -96,6 +143,11 @@
       <div class="crumbs">
         <button id="toggle-panel"></button>
         <nav aria-label="Breadcrumb" id="crumbs" style="display: flex; gap: 8px"></nav>
+        <select class="theme-picker" id="theme-picker" aria-label="Sidebar theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="glass">Liquid Glass</option>
+        </select>
       </div>
       <div class="skeleton" aria-hidden="true"><div></div><div style="width: 92%"></div><div style="width: 84%"></div><div style="width: 96%"></div><div style="width: 60%"></div></div>
     </main>
@@ -134,7 +186,9 @@
     { id: 'plugins', title: 'Plugins', icon: 'plugins', add: 'Add a plugin', groups: [['Installed', ['Slack', 'GitHub']]] },
   ];
 
-  const state = { section: 'projects', picked: {}, panelOpen: true, theme: 'dark' };
+  const THEMES = ['dark', 'light', 'glass'];
+  const state = { section: 'projects', picked: {}, panelOpen: true, theme: THEMES[0] };
+  const nextTheme = () => { state.theme = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length]; };
   const $ = (id) => document.getElementById(id);
 
   function render() {
@@ -161,9 +215,9 @@
     $('crumbs').innerHTML = `<span class="muted">${s.title}</span><span class="muted" aria-hidden="true">/</span><strong>${picked}</strong>`;
     $('toggle-panel').innerHTML = icon('sidebar', 18);
     $('toggle-panel').setAttribute('aria-label', state.panelOpen ? 'Hide panel' : 'Show panel');
-    const dark = state.theme === 'dark';
-    $('theme').innerHTML = icon(dark ? 'sun' : 'moon', 19, 'theme');
-    $('theme').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    $('theme-picker').value = state.theme;
+    $('theme').innerHTML = icon(state.theme === 'light' ? 'moon' : 'sun', 19, 'theme');
+    $('theme').setAttribute('aria-label', 'Cycle sidebar theme');
   }
 
   // One delegated listener instead of one per button, since the lists are re-rendered.
@@ -173,14 +227,20 @@
     if (btn.dataset.section) Object.assign(state, { section: btn.dataset.section, panelOpen: true });
     else if (btn.dataset.item) state.picked[state.section] = btn.dataset.item;
     else if (btn.id === 'toggle-panel') state.panelOpen = !state.panelOpen;
-    else if (btn.id === 'theme') state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    else if (btn.id === 'theme') nextTheme();
     else if (btn.id === 'new-chat') Object.assign(state, { section: 'chats', panelOpen: true });
     else return;
     render();
   });
+  $('theme-picker').addEventListener('change', (e) => {
+    if (THEMES.includes(e.target.value)) {
+      state.theme = e.target.value;
+      render();
+    }
+  });
   document.addEventListener('keydown', (e) => {
-    if (e.shiftKey && e.key.toLowerCase() === 'x' && !e.target.closest('input, textarea')) {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    if (e.shiftKey && e.key.toLowerCase() === 'x' && !e.target.closest('input, textarea, select, [contenteditable]')) {
+      nextTheme();
       render();
     }
   });
